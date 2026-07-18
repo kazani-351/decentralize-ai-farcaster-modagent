@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 620" font-family="Helvetica, Arial, sans-serif">
+  <rect width="860" height="620" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="430" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">Decentralized moderation agent: no single kill switch</text>
+
+  <!-- defs -->
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#444444"/>
+    </marker>
+    <marker id="arrowAccent" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Farcaster client -->
+  <rect x="310" y="58" width="240" height="58" rx="8" fill="#f4f4f5" stroke="#111111" stroke-width="1.5"/>
+  <text x="430" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Farcaster channel / client</text>
+  <text x="430" y="101" text-anchor="middle" font-size="11.5" fill="#52525b">new casts + member flags</text>
+
+  <!-- arrow down -->
+  <line x1="430" y1="116" x2="430" y2="150" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="443" y="139" font-size="11" fill="#52525b">moderation request</text>
+
+  <!-- 2. Orchestrator -->
+  <rect x="290" y="152" width="280" height="70" rx="8" fill="#f4f4f5" stroke="#111111" stroke-width="1.5"/>
+  <text x="430" y="177" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Agent orchestrator (off-chain)</text>
+  <text x="430" y="195" text-anchor="middle" font-size="11.5" fill="#52525b">community-configured policy: model,</text>
+  <text x="430" y="210" text-anchor="middle" font-size="11.5" fill="#52525b">categories, thresholds, actions</text>
+
+  <!-- arrow down -->
+  <line x1="430" y1="222" x2="430" y2="256" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="443" y="245" font-size="11" fill="#52525b">inference job (open-weights model)</text>
+
+  <!-- 3. Compute router -->
+  <rect x="290" y="258" width="280" height="58" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Compute router (this proposal)</text>
+  <text x="430" y="300" text-anchor="middle" font-size="11.5" fill="#78350f">picks GPU market / network by price, queue depth, latency</text>
+
+  <!-- arrows fan out to nodes -->
+  <line x1="360" y1="316" x2="205" y2="368" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowAccent)"/>
+  <line x1="430" y1="316" x2="430" y2="368" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowAccent)"/>
+  <line x1="500" y1="316" x2="655" y2="368" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowAccent)"/>
+
+  <!-- 4. GPU nodes -->
+  <rect x="115" y="370" width="180" height="64" rx="8" fill="#f4f4f5" stroke="#111111" stroke-width="1.5"/>
+  <text x="205" y="394" text-anchor="middle" font-size="13" font-weight="bold" fill="#111111">GPU host A</text>
+  <text x="205" y="412" text-anchor="middle" font-size="11" fill="#52525b">independent operator</text>
+
+  <rect x="340" y="370" width="180" height="64" rx="8" fill="#f4f4f5" stroke="#111111" stroke-width="1.5"/>
+  <text x="430" y="394" text-anchor="middle" font-size="13" font-weight="bold" fill="#111111">GPU host B</text>
+  <text x="430" y="412" text-anchor="middle" font-size="11" fill="#52525b">redundant check on</text>
+  <text x="430" y="426" text-anchor="middle" font-size="11" fill="#52525b">high-stakes jobs</text>
+
+  <rect x="565" y="370" width="180" height="64" rx="8" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="655" y="394" text-anchor="middle" font-size="13" font-weight="bold" fill="#71717a">GPU host N…</text>
+  <text x="655" y="412" text-anchor="middle" font-size="11" fill="#a1a1aa">timeout fallback pool</text>
+
+  <!-- arrows back to verification -->
+  <line x1="205" y1="434" x2="360" y2="486" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="430" y1="434" x2="430" y2="486" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 5. Verification / result -->
+  <rect x="290" y="488" width="280" height="64" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="511" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Result + verification</text>
+  <text x="430" y="529" text-anchor="middle" font-size="11.5" fill="#78350f">redundancy + reputation today;</text>
+  <text x="430" y="543" text-anchor="middle" font-size="11.5" fill="#78350f">open problem for subjective calls</text>
+
+  <!-- action path back to client (left side, long return arrow) -->
+  <path d="M 290 520 L 70 520 L 70 87 L 306 87" fill="none" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="76" y="300" font-size="11" fill="#52525b" transform="rotate(-90 76 300)">action: allow / flag / hide</text>
+
+  <!-- human review floor (right side) -->
+  <rect x="620" y="488" width="190" height="64" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="715" y="511" text-anchor="middle" font-size="13" font-weight="bold" fill="#111111">Human review queue</text>
+  <text x="715" y="529" text-anchor="middle" font-size="11" fill="#52525b">borderline cases + the</text>
+  <text x="715" y="543" text-anchor="middle" font-size="11" fill="#52525b">failure floor when inference is down</text>
+
+  <line x1="570" y1="520" x2="614" y2="520" stroke="#444444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- caption -->
+  <text x="430" y="596" text-anchor="middle" font-size="11.5" fill="#71717a">No single host, company, or API key is load-bearing. Degraded mode fails toward human review, never silent removal.</text>
+</svg>
